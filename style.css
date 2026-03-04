@@ -1,0 +1,77 @@
+:root {
+    --bg-deep: #050511; /* 更深的宇宙黑 */
+    --bg-mid: #1a1a2e;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.3);
+    --text-main: #ffffff;
+    --accent-purple: #a29bfe;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 背景加深，對比星星 */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+/* ===========================
+   銀河級星空生成 (CSS Magic)
+=========================== */
+
+@keyframes animStar {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-2000px); }
+}
+
+/* 第 1 層：微小背景星 (數量極多，約 150+ 顆) */
+#stars {
+    width: 1px; height: 1px;
+    background: transparent;
+    /* 這裡有非常長的陰影列表 */
+    box-shadow: 
+        10px 10px #FFF, 150px 250px #FFF, 300px 40px #FFF, 500px 120px #FFF, 
+        750px 50px #FFF, 900px 300px #FFF, 1100px 80px #FFF, 1300px 400px #FFF,
+        1450px 20px #FFF, 1600px 300px #FFF, 1750px 150px #FFF, 1900px 50px #FFF,
+        20px 600px #FFF, 240px 750px #FFF, 450px 500px #FFF, 620px 800px #FFF,
+        840px 550px #FFF, 1050px 850px #FFF, 1260px 600px #FFF, 1500px 900px #FFF,
+        1680px 550px #FFF, 1850px 800px #FFF, 80px 1100px #FFF, 290px 1250px #FFF,
+        510px 1050px #FFF, 730px 1300px #FFF, 940px 1100px #FFF, 1150px 1400px #FFF,
+        1380px 1150px #FFF, 1590px 1350px #FFF, 1780px 1050px #FFF, 1950px 1300px #FFF,
+        50px 1600px #FFF, 250px 1750px #FFF, 480px 1550px #FFF, 690px 1800px #FFF,
+        910px 1650px #FFF, 1120px 1900px #FFF, 1340px 1550px #FFF, 1560px 1800px #FFF,
+        1740px 1600px #FFF, 1920px 1900px #FFF, 120px 200px #FFF, 340px 450px #FFF,
+        560px 300px #FFF, 780px 450px #FFF, 990px 250px #FFF, 1220px 480px #FFF,
+        1440px 220px #FFF, 1660px 450px #FFF, 1880px 280px #FFF, 30px 850px #FFF,
+        230px 980px #FFF, 440px 880px #FFF, 660px 950px #FFF, 870px 780px #FFF,
+        1090px 980px #FFF, 1310px 820px #FFF, 1530px 950px #FFF, 1720px 850px #FFF,
+        1940px 980px #FFF, 1234px 150px #FFF, 567px 900px #FFF, 890px 1200px #FFF,
+        /* 隨機撒點補充密度 */
+        222px 333px #FFF, 444px 555px #FFF, 666px 777px #FFF, 888px 999px #FFF,
+        111px 222px #FFF, 333px 444px #FFF, 555px 666px #FFF, 777px 888px #FFF,
+        999px 111px #FFF, 100px 1900px #FFF, 1900px 100px #FFF, 1500px 1500px #FFF;
+    animation: animStar 100s linear infinite;
+}
+#stars:after {
+    content: " "; position: absolute; top: 2000px; width: 1px; height: 1px;
+    background: transparent;
+    /* 複製上面的 shadow 確保無縫循環 */
+    box-shadow: inherit;
+}
+
+/* 第 2 層：中等星星 (較亮，產生層次) */
+#stars2 {
+    width: 2px; height: 2px;
+    background: transparent;
+    box-shadow: 
+        120px 500px #FFF, 600px 200px #FFF, 1100px 800px #FFF, 1600px 300px #FFF,
+        300px 1200px #FFF, 800px 1500px #FFF, 1300px 1100px #FFF, 1800px 1400px #FFF,
+        450px 60px #FFF, 950px 450px #FFF, 1450px 150px #FFF, 1950px 600px #FFF,
+        250px 1800px #FFF, 750px 900px #FFF, 1250px 1700px #FFF, 1750px 1000px #FFF,
+        80px 350px #FFF, 580px 650px #FFF, 1080px 250px #FFF, 1580px 750px #FFF,
+        350px 1450px #FFF, 850px 1250px #FFF, 1350px 1650px #FFF, 18
